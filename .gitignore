@@ -1,0 +1,23 @@
+# Roblox Studio temporary & lock files
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxl.bak
+*.rbxlx.bak
+
+# Legacy pre-PBR export folder (replaced by Xeno_Export / Xeno_Fase2_Export / Xeno_Fase3_Export)
+exports/
+
+# Intermediate JSON animation dumps (keep FBX + PBR PNGs for team collaboration)
+Xeno_Export/*.json
+Xeno_Fase2_Export/*.json
+Xeno_Fase3_Export/*.json
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
