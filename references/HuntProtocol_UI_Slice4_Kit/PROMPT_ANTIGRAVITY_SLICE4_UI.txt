@@ -1,0 +1,29 @@
+PROMPT MAESTRO PARA ANTIGRAVITY — SLICE 4 (FLUJO COMPETITIVO + REDISEÑO UI COMPLETO ESTILO EVOLVE / HUNT PROTOCOL)
+====================================================================================================================
+
+Usa tus skills activos de Roblox (roblox-studio-mcp, roblox-ui, roblox-ui-implementation, roblox-combat-systems, roblox-animation-audio-feedback, roblox-luau y roblox-architecture) junto con las referencias visuales y archivos ANIMACIONES.md dentro de la carpeta "HuntProtocol_UI_Slice4_Kit" para implementar el Slice 4 completo y toda la nueva interfaz unificada de Hunt Protocol:
+
+1. ESTILO GLOBAL, TIPOGRAFÍAS Y MÓDULO DE ANIMACIONES (00_ESTILO_GLOBAL/UI_STYLE_GUIDE.md):
+   - Paleta fija: Obsidiana #080A0D (transparencia 0.18-0.25), sub-paneles #0D1015, bordes finos #2B323C, acento principal Rojo Sangre #D90429, texto #F1F5F9. Colores de clase: Tanque #FF9F1C, DPS #D90429, Trampero #00D4FF.
+   - Tipografías nativas de Roblox: Enum.Font.Michroma (títulos/alertas grandes), Enum.Font.RobotoMono (todo el menú, habilidades, relojes y números para que no brinquen) y Enum.Font.Code (micro-datos de ping/versión).
+   - Crea el módulo reutilizable ReplicatedStorage/Shared/UI/UIGlitchAnimator.luau con: PlayGlitchText (aberración cromática rojo sangre), DecodeText (efecto consola), AttachHoverButton (deslizamiento +8px y brillo rojo), TransitionPanelIn y CreateScanlineOverlay (capa CRT sutil global).
+   - Asegura que la cámara de gameplay sea SIEMPRE en 3ra persona sobre el hombro estilo Fortnite tanto para Cazadores como para Monstruos (CameraOffset a la derecha + Shift-Lock táctico en combate).
+
+2. IMPLEMENTACIÓN DE LAS 10 PANTALLAS UI (SIGUIENDO CADA IMAGEN Y SU ANIMACIONES.md):
+   - 01_Menu_Principal: Título gigante HUNT PROTOCOL con glitch periódico (sin subtítulo y sin cuadro de squad), botones PLAY/HUNTERS/MONSTERS/SETTINGS/QUIT con hover animado sobre fondo 3D vivo.
+   - 02_Configuracion: Pestañas GENERAL/GRAPHICS/AUDIO/CONTROLS con sliders, toggles funcionales (volumen, FOV, sensibilidad, modo rendimiento) y animaciones.
+   - 03_Matchmaking_y_Codigo: Quick Match (preferencia HUNTER/MONSTER/ANY + FIND MATCH), Private Match (código de sala + JOIN + CREATE PRIVATE LOBBY) y lista de salas abiertas.
+   - 04_Sala_de_Espera_Lobby: 4 tarjetas de escuadrón (3 Cazadores + 1 Monstruo), código de sala arriba con botón [COPY], estado [READY] y botón START MATCH.
+   - 05_Revelacion_de_Mapa (5s): Paneo cinematográfico sobre Base Industrial Sector 4 + panel izquierdo con minimapa y pulso en las 4 Estaciones Médicas.
+   - 06_Draft_a_Ciegas (20s): Selección de clase (Tanque/DPS/Trampero) con modelos 3D vivos en ViewportFrame, bloqueo [TAKEN] si un compañero la elige, barra inferior de habilidades y botón LOCK IN (y vista equivalente para el Monstruo).
+   - 07_HUD_Cazador_3raPersona y 08_HUD_Monstruo_3raPersona: Rediseña los HUDs actuales a esta paleta negro + rojo sangre con mira dinámica, daño diferido, barra de propulsor SHIFT, barra de evolución, traversal 3/3 y alertas glitch de Fase 3.
+   - 09_Overlay_TAB_Cazador_y_Monstruo (DISEÑO ABIERTO UNIFICADO): Al abrir TAB (sin pausar la partida y habilitando el cursor), muestra dos mitades abiertas donde el modelo 3D en Idle (ViewportFrame sin caja divisoria) está en grande a la izquierda y sus habilidades flotan directamente a su derecha en la misma área. Permite hacer clic para cambiar entre los 3 cazadores del equipo y entre STAGE 1 / STAGE 2 / STAGE 3 del monstruo con transición glitch (implementar tanto la versión de Cazador como la invertida de Monstruo).
+   - 10_Resultados_Victoria: Pantallas de HUNTERS VICTORY y MONSTER VICTORY con motivo exacto de victoria, tabla de estadísticas con conteo animado (Damage, Healing, Downs) y botones MAIN MENU / REMATCH.
+
+3. MECÁNICAS FALTANTES DEL SLICE 4 (JUGABILIDAD):
+   - Puntos Débiles Neon (1.5x daño) en Xeno-Alfa al evolucionar a Fase 3, con hitmarker crítico rojo sangre en el HUD del cazador.
+   - Suministro de Emergencia: Cápsula que cae en el mapa al iniciar Fase 3 con baliza luminosa y otorga buff temporal (daño/velocidad o recarga de escudo) a los cazadores al interactuar.
+   - Conectar todo el flujo de estado del servidor: Menú -> Matchmaking/Lobby -> Revelación de Mapa (5s) -> Draft a Ciegas (20s) -> Partida (Fases 1-3) -> Resultados -> Revancha/Menú.
+
+4. VERIFICACIÓN EN VIVO CON MCP:
+   - Ejecuta pruebas con start_stop_play y captura pantallas (screen_capture) de los menús principales, el Draft, ambos HUDs en 3ra persona, el Overlay TAB interactivo y la pantalla de Resultados para verificar cero errores en Output y fidelidad visual.

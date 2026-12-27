@@ -1,0 +1,13 @@
+Usa tus skills activos de Roblox (roblox-studio-mcp, roblox-ui, roblox-ui-implementation, roblox-world-building, roblox-luau y roblox-architecture) para rehacer el Menu Principal y reemplazar los props temporales de Hunt Protocol:
+
+1. UI KIT (01_UI_Kit/):
+   Sube estos 4 PNGs al Asset Manager de Roblox Studio y pega sus IDs:
+   - 01_Logo_HuntProtocol.png -> ImageLabel del titulo (sin subtitulo), con 2 copias ocultas detras para glitch cada 3-5s.
+   - 02_Btn_Normal.png / 03_Btn_Hover_Active.png -> ImageButton con hover +10px en TweenService y fuente RobotoMono Bold.
+   - 04_Panel_9Slice.png -> ImageLabel con ScaleType = Enum.ScaleType.Slice para paneles de Configuracion, Matchmaking, Lobby, TAB y Resultados.
+
+2. ESCENARIO 3D DE MENU (MenuStage):
+   - Camara Scriptable enfocando Xeno-Alfa en el tercio derecho y ocultando el avatar y el cartel cian viejo del lobby.
+
+3. PROPS 3D (02_Props_3D/):
+   - Reemplaza los bloques temporales por las mallas generadas desde 01_EmergencySupplyPod.png, 02_PowerNode.png, 03_MiniAlien.png, 04_StasisMine.png, 05_PlasmaGrenade.png y 06_DomeProjectorBeacon.png, anadiendo PointLight del color correspondiente en cada nucleo.
