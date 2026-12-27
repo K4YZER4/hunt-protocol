@@ -1,0 +1,58 @@
+PROMPT PARA ANTIGRAVITY / GENERADOR 3D — MODELOS DEL MAPA "BASE INDUSTRIAL — SECTOR 4" (HUNT PROTOCOL v1.0)
+====================================================================================================
+
+Usa las 32 imágenes de referencia dentro de "HuntProtocol_Mapa_Sector4_Modelos3D_Completo.zip" para generar/modelar en 3D (estilo Hard-Surface Low Poly facetado optimizado para Roblox) cada uno de los assets y ensamblar el mapa grande de "Base Industrial — Sector 4" (350x350 a 400x400 studs):
+
+1. ESTÁNDAR TÉCNICO PARA CADA MODELO 3D:
+   - Estilo: Hard-Surface Low Poly facetado, bordes biselados limpios, paleta oscura obsidiana (#080A0D), acero (#2B323C) y acentos rojo sangre (#D90429).
+   - Optimización Roblox: Mallas limpias, bajo conteo de polígonos (props pequeños < 1,500 tris, estructuras medianas < 4,000 tris, torres/grúas < 7,500 tris), sin caras ocultas ni geometría suelta.
+   - Emisión / Luz: En cada modelo que tenga balizas, pantallas o grietas luminosas (EmergencyLight, MedicalStationPod, BlastDoorGateFrame, RefineryGenerator, CommandConsoleKiosk, VolcanicRockFormation, IndustrialStreetlamp, VerticalStorageSilo, CommAntennaTower, DamagedForklift), separa el cristal/núcleo para asignarle material Neon y un PointLight / SpotLight del color correspondiente (rojo sangre #D90429 en alertas/maquinaria, verde esmeralda #10B981 en estaciones médicas, blanco frío en reflectores).
+
+2. LISTA COMPLETA DE MODELOS 3D A GENERAR (EN ORDEN):
+   [Lote 1 — Estructuras y Cobertura]
+   - 01_EmergencyLight.png -> Luz de emergencia de pared con jaula metálica y baliza roja.
+   - 02_CharredDeadAlienTree.png -> Árbol seco/quebrado sin hojas para el perímetro exterior.
+   - 03_IndustrialPipeCluster.png -> Conjunto modular de tuberías industriales con válvula roja.
+   - 04_BunkerWallSegment.png -> Pared modular de búnker reforzada con franja roja luminosa.
+   - 05_CatwalkStaircase.png -> Escalera metálica de pasarela con barandales y franjas de precaución.
+   - 06_RefineryGenerator.png -> Generador industrial con chimeneas y núcleo rojo luminoso.
+   - 07_BrokenWoodPallet.png -> Tarima de madera desgastada con tablones rotos.
+   - 08_DamagedShippingContainer.png -> Contenedor oxidado abollado con puerta rota abierta.
+
+   [Lote 2 — Pasarelas, Estación Médica y Perímetro]
+   - 09_CatwalkBridge.png -> Puente/pasarela elevada metálica modular con barandales.
+   - 10_MedicalStationPod.png -> Estación médica MED-01 a MED-04 con anillo luminoso verde esmeralda (#10B981).
+   - 11_CrackedConcretePillar.png -> Pilar de concreto agrietado con varillas expuestas.
+   - 12_MilitaryCratesAndBarrels.png -> Grupo de cajas militares y barriles oxidados.
+   - 13_BlastDoorGateFrame.png -> Arco de compuerta blindada con pistones hidráulicos.
+   - 14_CoolingTower.png -> Torre de enfriamiento alta con baliza roja en la cima.
+   - 15_PerimeterBarbedFence.png -> Cerca perimetral oxidada con alambre de púas.
+
+   [Lote 3 — Entorno Ampliado]
+   - 16_IndustrialStreetlamp.png -> Poste de alumbrado doble con reflectores y anillo rojo.
+   - 17_ShatteredFallenTree.png -> Tronco caído fracturado con grietas rojas luminosas.
+   - 18_CraneGantryTower.png -> Torre de grúa metálica con cables y luces rojas.
+   - 19_RailwayTrackBarricade.png -> Tramo de vía ferroviaria con durmientes y tope.
+   - 20_Textura_Pared_Corrugada.png -> Textura repetible (Tile/Texture) para muros grandes.
+
+   [Lote 4 — Maquinaria Pesada y Rocas]
+   - 21_OverheadGantryCraneBridge.png -> Puente grúa elevado con polipasto y gancho.
+   - 22_CommandConsoleKiosk.png -> Consola de comando con pantallas de radar rojas.
+   - 23_VolcanicRockFormation.png -> Rocas volcánicas oscuras con grietas rojas luminosas.
+   - 24_CommAntennaTower.png -> Torre de antena de comunicaciones con balizas rojas.
+   - 25_DamagedForklift.png -> Montacargas militar dañado con jaula y faros rojos.
+   - 26_VerticalStorageSilo.png -> Silo vertical con pasarela circular y medidor rojo.
+
+3. TEXTURAS Y SEÑALIZACIÓN (01_Texturas_y_Senalizacion/):
+   - Aplica 05_Textura_Rejilla_Piso.png como Texture/Material repetible en pisos metálicos y pasarelas.
+   - Usa 01_Decal_MED01.png cerca de las estaciones médicas, 02_Decal_Biohazard_Garras.png en zonas de peligro, 03_Banner_Sector4_Catwalk.png en las entradas de pasarelas y 04_Decal_DropPod_Target.png en la zona central donde cae la Cápsula de Suministro (Fase 3).
+
+4. ENSAMBLAJE DEL MAPA (350x350 A 400x400 STUDS):
+   - Toma 00_Concepto_Mapa/00_Mapa_Base_Industrial_Sector4.png como guía visual.
+   - Divide el mapa en 4 zonas conectadas:
+     1) Zona Central (Plataforma de caída con 04_Decal_DropPod_Target + grúa elevada + consolas).
+     2) Patio de Contenedores y Vías (contenedores rotos, montacargas, tarimas de madera, cajas y barriles).
+     3) Complejo de Generadores y Silos (tuberías, generadores, silos, torres de enfriamiento y antena).
+     4) Perímetro Exterior / Bosque Muerto (cerca con alambre de púas, rocas volcánicas, árboles secos y troncos rotos).
+   - Distribuye las 4 Estaciones Médicas (MED-01 a MED-04) en puntos estratégicos y conecta todo con pasarelas elevadas (CatwalkBridge + CatwalkStaircase) para darle verticalidad real al Monstruo.
+   - Configura colisiones precisas (CanCollide), Anchored = true en todos los props estáticos, e iluminación nocturna industrial con Atmosphere densa y luces de emergencia rojas bien espaciadas.

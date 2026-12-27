@@ -1,0 +1,36 @@
+PROMPT PARA ANTIGRAVITY — PROPS 3D + CONSTRUCCIÓN DEL MAPA (BASE INDUSTRIAL SECTOR 4)
+=========================================================================================
+
+Usa tus skills activos de Roblox (roblox-studio-mcp, roblox-world-building, roblox-lighting-environment, roblox-physics, roblox-combat-systems y roblox-luau) junto con las 6 imágenes de referencia en esta carpeta para reemplazar todos los bloques temporales y construir la versión definitiva v1.0 del mapa "Base Industrial — Sector 4":
+
+1. REEMPLAZO DE PROPS 3D (CON ILUMINACIÓN EN CADA NÚCLEO):
+   Genera/importa los modelos 3D a partir de las referencias en:
+   - 01_Prioridad_Alta/01_EmergencySupplyPod.png (Cápsula de Suministro — Fase 3)
+     * Reemplaza el cilindro rojo temporal. Añade PointLight rojo/ámbar en la baliza superior y un PointLight cian/ámbar tenue dentro de la compuerta abierta para que sea visible desde lejos al caer del cielo.
+   - 01_Prioridad_Alta/02_PowerNode.png (Punto de Poder — Evolución del Monstruo)
+     * Reemplaza el prisma/esfera cian simple. Añade PointLight cian eléctrico en el cristal central y partículas sutiles de energía subiendo.
+   - 01_Prioridad_Alta/03_MiniAlien.png (Mini-Alien — E de Xeno-Alfa)
+     * Reemplaza la pieza básica pegada al casco. Escálalo para acoplarse a la cabeza de la víctima y ponle un PointLight verde ácido/rojo muy tenue (Range corto) para que los aliados detecten rápido qué disparar para quitárselo.
+   - 02_Prioridad_Habilidades/04_StasisMine.png (Mina de Estasis — E del Trampero)
+     * Disco táctico con 3 garras y anillo Neon cian + PointLight cian pequeño en el núcleo.
+   - 02_Prioridad_Habilidades/05_PlasmaGrenade.png (Granada de Plasma — E del DPS)
+     * Granada cilíndrica con núcleo incandescente rojo/naranja + PointLight rojo y Trail corto al lanzarla.
+   - 02_Prioridad_Habilidades/06_DomeProjectorBeacon.png (Baliza del Domo Móvil — R del Trampero)
+     * Trípode táctico en el suelo con esfera Neon cian + PointLight cian que proyecta el Domo nativo de Roblox (ForceField/Neon translúcido).
+
+2. CONSTRUCCIÓN DEL MAPA: BASE INDUSTRIAL — SECTOR 4 (PULIDO v1.0):
+   Reemplaza la arena de prueba plana por un mapa táctico vertical y atmosférico estilo Evolve:
+   - Arquitectura y Verticalidad:
+     * Pasarelas metálicas elevadas (catwalks) con barandales donde el Monstruo pueda acechar y emboscar, conectadas por rampas/escaleras para los Cazadores.
+     * Cobertura táctica: tuberías industriales, cajas militares, contenedores oscuros y pilares de acero en el nivel inferior.
+     * 4 Estaciones Médicas bien señalizadas (MED-01 a MED-04) distribuidas estratégicamente con luz verde esmeralda tenue (#10B981) para orientar a los cazadores heridos.
+     * Puntos de aparición (PowerNodes) en rincones oscuros o callejones para que el Monstruo pueda evolucionar.
+     * Zona central/abierta despejada donde pueda caer la Cápsula de Suministro de Emergencia (Fase 3).
+   - Iluminación y Atmósfera (Tono Negro + Rojo Sangre):
+     * Lighting nocturno industrial con Atmosphere densa (niebla fría oscura) para dar tensión sin cegar al jugador.
+     * Luces de emergencia rojo sangre (#D90429) espaciadas en puntos clave y reflectores fríos muy tenues en las pasarelas para marcar siluetas.
+     * Piso metálico oscuro/húmedo (bajo brillo/reflectancia controlada) y cero bloques sin textura.
+
+3. VERIFICACIÓN VISUAL Y DE COLISIONES:
+   - Revisa que todos los props nuevos estén anclados/soldados correctamente (sin atravesar el suelo ni volar).
+   - Ejecuta start_stop_play y toma capturas (screen_capture) desde la vista de un Cazador, la vista de un Monstruo en las pasarelas y una toma general del mapa para confirmar colisiones, iluminación y legibilidad de los props.

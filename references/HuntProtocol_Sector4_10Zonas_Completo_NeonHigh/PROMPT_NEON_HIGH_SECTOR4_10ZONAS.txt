@@ -1,0 +1,52 @@
+PROMPT MAESTRO PARA AGENTE NUEVO (NEON HIGH) — BASE INDUSTRIAL SECTOR 4 (900 × 900 STUDS)
+====================================================================================================
+
+Eres un agente especialista en Roblox Studio (Luau, World Building, Lighting y Terrain) encargado de reconstruir y poblar el mapa completo "Base Industrial — Sector 4" (900 × 900 studs) en `hunt-protocol.rbxl` para que se parezca lo máximo posible a las 14 imágenes de referencia dentro de `HuntProtocol_Sector4_10Zonas_Completo_NeonHigh.zip`.
+
+====================================================================
+1. REGLA ESTRICTA DE ASSETS (PROHIBIDO INVENTAR BLOQUES)
+====================================================================
+- TODOS los modelos 3D, texturas y decals del proyecto ya están creados/cargados en el mapa y/o en nuestra carpeta de referencias del proyecto.
+- Antes de construir, HAZ UN INVENTARIO de todos los modelos 3D, texturas y decals existentes en el lugar / carpeta de referencias.
+- TIENES ESTRICTAMENTE PROHIBIDO fabricar modelos, vehículos, estructuras, naves, túneles o props improvisados con `Part`, `Wedge` o `Cylinder` en Luau.
+- Si alguna zona o imagen de referencia requiere un asset que NO existe en nuestra carpeta/mapa, DETENTE en ese asset y devuélveme una lista exacta de qué falta (nombre sugerido, zona y tipo) para que yo te lo pase.
+- Única excepción permitida: esculpir `workspace.Terrain`, configurar `Lighting` y crear `MaterialVariant`s en `MaterialService`.
+
+====================================================================
+2. ARQUITECTURA CONTINUA DE 10 ZONAS (CERO ISLAS, CERO PUENTES)
+====================================================================
+Sigue `00_Croquis_y_Texturas_Piso/00_Croquis_10_Zonas_900x900.png` y `01_Referencia_Pisos_y_Rampas.png`.
+El mapa de 900 × 900 studs debe sentirse como UN SOLO COMPLEJO CONTINUO donde la frontera de una zona toca directamente a la siguiente (sin planicies negras vacías ni puentes flotantes):
+- Nivel Bajo (Y = -4 a 0):
+  * Z1 Plaza Central (Y = 0): Hondonada octagonal con plataforma de caída orbital (decal rojo), consolas, grúas pórtico y rampas anchas (40–60 studs) hacia las zonas vecinas (`Z1_Plaza_Central.png`).
+  * Z8 Túneles (Y = -2): Cadena continua de `IndustrialTunnelArch` atravesando y conectando Z4 ↔ Z3 ↔ Z6 (`Z8_Tuneles_de_Drenaje.png`).
+  * Z10 Cráter (Y = -4): Borde tendido de basalto/lava con rocas volcánicas y PowerNodes (`Z10_Crater_Volcanico.png`).
+- Nivel Medio (Y = +4):
+  * Z2 Contenedores (Oeste de Z1): Contenedores intactos y dañados apilados en 2 niveles formando callejones cerrados de ~12 studs, montacargas, tarimas, cajas y barriles (`Z2_Contenedores.png`).
+  * Z3 Refinería (Este de Z1): Silos verticales con medidor rojo, torres de enfriamiento, generadores, tuberías bajas/aéreas y `MED-02` (`Z3_Refineria_y_Silos.png`).
+  * Z5 Hangar Sur (Sur de Z1 — Hunter Spawn): `HunterDropship` al centro, cobertura escalonada, `MED-04` y rampa ancha directa hacia Z1 (`Z5_Hangar_Sur_Dropship.png`).
+  * Z9 Plataforma Ferroviaria (Suroeste): Vías con tope, contenedores laterales y conexión directa con Z2 y Z5 (`Z9_Plataforma_Ferroviaria.png`).
+- Nivel Alto (Y = +10):
+  * Z4 Búnker Norte (Norte de Z1 — Monster Spawn): Muros blindados, compuerta hidráulica semiabierta, torre de antena y `MED-03` (`Z4_Bunker_Norte.png`).
+  * Z6 Bosque Muerto (Noreste): Suelo de ceniza volcánica, árboles secos/quebrados densos, troncos fracturados y cerca perimetral (`Z6_Bosque_Muerto.png`).
+  * Z7 Subestación (Noroeste): Cobertura metálica densa, postes de alumbrado y conexión directa con Z4 y Z2 (`Z7_Subestacion_Electrica.png`).
+
+====================================================================
+3. PISOS, MATERIALVARIANTS E ILUMINACIÓN (ADIÓS LOOK PLANO)
+====================================================================
+- Crea/aplica `MaterialVariant` en `MaterialService` con las texturas repetibles:
+  * `02_Textura_Concreto_Asfalto_Humedo.png` (`StudsPerTile = 18–24`) en Z1, Z2, Z3, Z4, Z5, Z7, Z8, Z9 y rampas.
+  * `03_Textura_Ceniza_Volcanica_Basalto.png` en Z6 y Z10.
+  * Rejilla metálica en drenajes, plataforma central y zonas de maquinaria.
+- Iluminación nocturna legible (noche con luz de luna, NO negro absoluto):
+  * `ClockTime = 20.8`, `Brightness = 2.2`, `Ambient = (85, 98, 122)`, `OutdoorAmbient = (105, 120, 148)`, `ExposureCompensation = 0.45`, `Atmosphere.Density = 0.18`.
+  * En luces de postes, balizas rojas (#D90429) y estaciones médicas (#10B981), usa `Brightness` y `Range` moderados con `Shadows = true` en las principales para evitar manchas circulares quemadas en el suelo.
+
+====================================================================
+4. VERIFICACIÓN FINAL OBLIGATORIA
+====================================================================
+1. Confirma el inventario de assets usados y dime claramente si faltó algún objeto de las referencias.
+2. Verifica que todos los props estén anclados (`Anchored = true`) y asentados al ras del terreno sin flotar ni bloquear rampas.
+3. Ejecuta `start_stop_play` y entrega:
+   - 1 captura aérea completa (900 × 900).
+   - 3 capturas a nivel de jugador en 3ra persona: Z5 (Hangar con Dropship hacia Z1), Z2 (callejón de Contenedores) y Z3/Z8 (Refinería y Túneles).

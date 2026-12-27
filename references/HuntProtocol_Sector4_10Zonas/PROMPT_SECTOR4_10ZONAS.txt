@@ -1,0 +1,53 @@
+PROMPT MAESTRO — EXPANSIÓN Y REDISEÑO DENSO: BASE INDUSTRIAL SECTOR 4 (900 × 900 STUDS, 10 ZONAS)
+========================================================================================================
+
+OBJETIVO:
+Expandir el mapa de Base Industrial — Sector 4 de 560×560 (6 zonas) a un mapa táctico de 900×900 studs con 10 zonas bien diferenciadas, eliminando por completo el "efecto tablero de ajedrez" (objetos sueltos sobre un piso plano).
+
+REGLAS ANTI-VACÍO (OBLIGATORIAS EN TODAS LAS ZONAS):
+1. AGRUPACIÓN EN CLÚSTERES (NO CUADRÍCULA):
+   - Nunca coloques contenedores, pilares o rocas separados uniformemente.
+   - Forma bloques cerrados de 2 a 4 contenedores pegados + segundo piso apilado para crear callejones reales de 10–14 studs que rompan las líneas de visión (LoS).
+2. CAMBIO DE SUELO Y DESNIVELES POR BIOMA:
+   - Z1 (Plaza Orbital): Plataforma hundida (Y = -2) con rejilla metálica y pasarelas perimetrales a Y = 15.
+   - Z2, Z5, Z9 (Industrial/Carga): Concreto industrial oscuro con grietas y rieles incrustados.
+   - Z3, Z4, Z7, Z8 (Refinería/Búnker/Túneles): Rejilla metálica oscura (`05_Textura_Rejilla_Piso`) y drenajes.
+   - Z6 y Z10 (Bosque Muerto y Cráter Volcánico): Aplica la nueva textura repetible de ceniza/tierra volcánica húmeda con grietas incandescentes. Añade desniveles de terreno/rocas (Y = +2 a +8).
+3. CIERRE DE PERÍMETRO Y ATMÓSFERA (CERO VACÍO NEGRO):
+   - Rodea todo el perímetro de 900×900 studs con formaciones rocosas volcánicas escaladas (altura 40–90 studs) detrás de la cerca de alambre (`15_PerimeterBarbedFence`).
+   - Configura `Lighting.Atmosphere`: `Density = 0.42`, `Offset = 0.2`, `Color = Color3.fromRGB(16, 22, 32)`, `Decay = Color3.fromRGB(10, 14, 22)`, `Glare = 0`, `Haze = 2.2` para fundir el horizonte con la noche.
+4. TECHOS PARCIALES Y CUELLOS DE BOTELLA:
+   - Usa `IndustrialTunnelArch` (3–4 módulos encadenados) para crear pasajes techados oscuros conectando Z3 (Refinería), Z4 (Búnker Norte) y Z8 (Túneles de Drenaje).
+   - Conecta las zonas interiores mediante el anillo de pasarelas elevadas (Y = 15) con 4 rampas amplias y banners `03_Banner_Sector4_Catwalk`.
+
+LAS 10 ZONAS (900 × 900 STUDS — CENTRO EN 0, 0):
+- Z1 — Plaza Orbital Central (Centro: 0, 0 | Radio ~130):
+  Plataforma hundida con `04_Decal_DropPod_Target`, 2 torres `18_CraneGantryTower` + puente `21_OverheadGantryCraneBridge`, 4 consolas `22_CommandConsoleKiosk`, cobertura de barreras alrededor del anillo, alumbrado frío/ámbar.
+- Z2 — Patio de Contenedores (Oeste: -250, -30):
+  Laberinto denso de `08_DamagedShippingContainer` apilados en 1 y 2 niveles formando 3 callejones tácticos, montacargas `25_DamagedForklift`, tarimas `07_BrokenWoodPallet` y estación médica con `01_Decal_MED01`.
+- Z3 — Complejo de Refinería y Silos (Este: +250, 0):
+  4 `06_RefineryGenerator`, 4 `26_VerticalStorageSilo`, 2 `14_CoolingTower`, tuberías aéreas `03_IndustrialPipeCluster` creando pasajes de techo bajo, decal `02_Decal_Biohazard_Garras` y estación con `MED-02`.
+- Z4 — Búnker Norte y Comunicaciones / MonsterSpawn (Norte: 0, -290):
+  Fortaleza de muros `04_BunkerWallSegment`, compuerta semiabierta `13_BlastDoorGateFrame`, torre `24_CommAntennaTower` con luces rojas, consolas, luces de emergencia y estación con `MED-03`.
+- Z5 — Hangar Sur / HunterSpawn_1..4 (Sur: 0, +290):
+  Bahía fortificada con compuerta `13_BlastDoorGateFrame`, la nueva nave `HunterDropship` estacionada al centro con rampa bajada, cobertura escalonada saliendo hacia Z1 y estación con `MED-04`.
+- Z6 — Bosque Muerto (Noreste: +270, -270):
+  Suelo de ceniza volcánica húmeda, densidad alta de `02_CharredDeadAlienTree`, `17_ShatteredFallenTree` formando cobertura baja, rocas volcánicas `23_VolcanicRockFormation` y cerca rota `15_PerimeterBarbedFence`.
+- Z7 — Subestación Eléctrica (Noroeste: -270, -270):
+  Generadores en jaulas cercadas, torres/antenas menores, transformadores con chispas/luz azulada y cobertura metálica densa. Conecta Z2 con Z4.
+- Z8 — Túneles de Drenaje y Emboscada (Entre Z4, Z3 y Z6: +150, -180):
+  Red de 3 pasajes techados construidos con `IndustrialTunnelArch`, tuberías laterales, iluminación ámbar tenue y salidas de flanqueo ideales para el Monstruo.
+- Z9 — Plataforma de Carga Ferroviaria (Suroeste: -270, +240):
+  Vías largas con `19_RailwayTrackBarricade`, vagones/contenedores sobre rieles, grúa lateral, cajas/barriles y pasaje rápido entre Z5 (Hangar) y Z2 (Contenedores).
+- Z10 — Cráter Volcánico y Grietas (Sureste: +270, +250):
+  Suelo de ceniza volcánica con grietas incandescentes (luz naranja tenue), depresión central tipo cráter rodeada de grandes `23_VolcanicRockFormation` que sirven de escondite y ruta de flanqueo hacia Z5 y Z3.
+
+ACTIVOS NUEVOS A INTEGRAR:
+1. Textura repetible de ceniza/tierra volcánica húmeda -> Suelo de Z6 y Z10.
+2. `HunterDropship` -> Punto focal en Z5 (Hangar Sur / HunterSpawn).
+3. `IndustrialTunnelArch` -> Módulos techados en Z8 y conexiones Z3–Z4 / Z1–Z3.
+4. Decals `MED-02`, `MED-03`, `MED-04` -> Reemplazar `01_Decal_MED01` duplicado en Z3, Z4 y Z5.
+
+NODOS Y GAMEPLAY:
+- Reparte 24 `NodeSpawnPoints` (2–3 por zona) siempre cubiertos por algún obstáculo cercano (nunca en medio de un espacio vacío).
+- Verifica al terminar: 0 errores de script, todas las instancias al ras del suelo (raycast al piso), y captura vista aérea + 3 capturas a nivel de jugador (Z1, Z5 con Dropship y Z8 Túneles).

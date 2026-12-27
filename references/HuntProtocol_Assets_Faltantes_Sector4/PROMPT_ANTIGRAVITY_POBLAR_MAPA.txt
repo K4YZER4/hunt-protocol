@@ -1,0 +1,28 @@
+PROMPT PARA ANTIGRAVITY — ASSETS FALTANTES + POBLAR MAPA 900x900 (BASE INDUSTRIAL — SECTOR 4)
+====================================================================================================
+
+El terreno suave de 900x900 studs (3 niveles progresivos: Bajo Y=-4..0, Medio Y=+4, Alto Y=+10) y la iluminación nocturna están aprobados. Ahora usa las 5 imágenes de referencia de esta carpeta (HuntProtocol_Assets_Faltantes_Sector4.zip) junto con las referencias previas de la carpeta de referencias del proyecto para generar los 5 assets faltantes y poblar zona por zona de hunt-protocol.rbxl:
+
+1. ASSETS FALTANTES A GENERAR / IMPORTAR (Hard-Surface Low Poly para Roblox):
+   - 01_HunterDropship.png -> Nave de descenso blindada de cazadores (casco obsidiana #080A0D, acero #2B323C, visor/detalles rojo sangre #D90429, tren de aterrizaje). Añade PointLight/SpotLight rojo tenue en el visor y propulsores.
+   - 02_IndustrialTunnelArch.png -> Arco de túnel industrial reforzado con franjas de precaución y luces rojas (#D90429). Añade material Neon + PointLight rojo suave en las balizas interiores.
+   - 03_MED-02.png -> Estación Médica MED-02 (anillo luminoso verde esmeralda #10B981 + PointLight verde).
+   - 04_MED-03.png -> Estación Médica MED-03 (barras luminosas verdes #10B981 + placas blindadas + PointLight verde).
+   - 05_MED-04.png -> Estación Médica MED-04 (núcleo verde esmeralda #10B981 + brazos diagnósticos + PointLight verde).
+
+2. POBLADO ZONA POR ZONA (900x900 STUDS, 10 ZONAS):
+   - Z1 Plaza Central (Y=0): Plataforma de caída para EmergencySupplyPod (con decal rojo DropPod_Target), consolas de comando y iluminación clara.
+   - Z2 Contenedores (Y=+4): Contenedores intactos y dañados, montacargas, tarimas de madera rota, cajas militares y barriles.
+   - Z3 Refinería (Y=+4): Generadores, tuberías industriales, silos verticales, torre de enfriamiento y puente grúa elevado.
+   - Z4 Búnker Norte (Y=+10): Paredes modulares reforzadas, arco de compuerta blindada, antena de comunicaciones y una Estación Médica (MED-02).
+   - Z5 Hangar Sur (Y=+4): Ubica la HunterDropship como punto de inserción/referencia visual de los cazadores + Estación Médica (MED-01 o MED-03).
+   - Z6 Bosque Muerto (Y=+10): Árboles secos/quebrados, troncos caídos fracturados y cerca perimetral con alambre de púas.
+   - Z7 Subestación (Y=+10): Estación Médica (MED-04), postes de alumbrado dobles y cobertura táctica.
+   - Z8 Túneles (Y=-2): Conecta los corredores usando múltiples instancias de IndustrialTunnelArch con luces de emergencia rojas.
+   - Z9 Plataforma Ferroviaria (Y=+4): Tramos de vía ferroviaria con tope y contenedores laterales.
+   - Z10 Cráter (Y=-4): Formaciones de rocas volcánicas agrietadas, PowerNodes de evolución y niebla/contraste bien legible.
+
+3. VALIDACIÓN EN VIVO (MCP):
+   - Verifica que todos los props estén correctamente apoyados (Anchored = true, sin flotar ni atravesar el terreno) y que las rampas y bordes de Y=+10 y Z10 Cráter no provoquen popping ni bloqueos de cámara en 3ra persona.
+   - Respeta únicamente las referencias proporcionadas; no agregues assets no incluidos sin preguntar primero.
+   - Ejecuta start_stop_play y captura pantallas (screen_capture) aéreas y a nivel de jugador (Cazador y Monstruo en pasarelas) para confirmar iluminación, legibilidad y colisiones.
