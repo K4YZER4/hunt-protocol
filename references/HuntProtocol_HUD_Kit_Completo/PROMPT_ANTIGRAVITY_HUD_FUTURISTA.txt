@@ -1,0 +1,47 @@
+PROMPT PARA ANTIGRAVITY — HUD FUTURISTA EN 3RA PERSONA (CAZADOR Y MONSTRUO XENO-ALFA · HUNT PROTOCOL)
+====================================================================================================
+
+Implementa ambos HUDs futuristas en tercera persona para Hunt Protocol (Cazador y Monstruo Xeno-Alfa) en Roblox Studio usando las imágenes de `HuntProtocol_HUD_Kit_Completo.zip`.
+
+IMPORTANTE: Todos los íconos y marcos están pensados para evitar que Roblox genere bordes feos. Antes de usarlos en producción, recórtales el fondo negro a PNG transparente (o usa Blend/Alpha en tu flujo) y súbelos al Asset Manager. Los íconos en silueta blanca plana deben teñirse dinámicamente con `ImageColor3` según clase o estado:
+- Tank (Ámbar): `#FF9F1C`
+- DPS (Rojo sangre): `#D90429`
+- Trapper (Cian eléctrico): `#00D4FF`
+- Fondo translúcido obsidiana: `#080A0D` (solo muy sutil, SIN cajas negras sólidas detrás de barras/habilidades)
+- Borde acero: `#2B323C`
+
+1. LÍNEAS DE VISOR FUTURISTA (ANIMACIÓN SUTIL):
+   - Coloca `01_Marcos_y_Visor/HUD_Visor_Lines.png` a pantalla completa (`Size = UDim2.fromScale(1, 1)`, `BackgroundTransparency = 1`, `ZIndex = 1`).
+   - Anima su `ImageTransparency` suavemente entre `0.18` y `0.48` usando `TweenService` en bucle (respiración/parpadeo sutil para que dé estilo futurista sin estorbar la vista).
+   - Mantén el centro de la pantalla completamente despejado.
+
+2. PARTE SUPERIOR (COMPARTIDA):
+   - Arriba a la izquierda: Minimapa rectangular (NO circular) usando la captura cenital del mapa de 900×900 studs (o `03_Croquis_Mapa_Sector4_Minimapa.png` como guía) dentro de un contenedor con `ClipsDescendants = true`. Mapea en vivo la posición de cada jugador y del Monstruo con:
+     `UDim2.fromScale((pos.X + 450) / 900, (pos.Z + 450) / 900)`
+   - Arriba al centro (PEGADO al borde superior para no estorbar): Reloj de partida + banner ultra-delgado `STAGE X - XENO-ALFA` (Cazador) o `EVOLVE TO STAGE X` (Monstruo).
+   - Arriba a la derecha: 3 tarjetas horizontales compactas para los cazadores mostrando:
+     * Retrato de casco (`Portrait_Tank.png`, `Portrait_DPS.png`, `Portrait_Trapper.png`) teñido por clase.
+     * Nombre del jugador (`DisplayName` o `Name`).
+     * Barra de vida delgada debajo del casco.
+
+3. ESQUINA INFERIOR IZQUIERDA (TRANSPARENTE Y DIAGONAL):
+   - Usa `01_Marcos_y_Visor/HUD_Bars_Diagonal_Frame.png` para los 3 marcos diagonales vacíos (SIN fondo negro sólido detrás):
+     * Cazador: HP, Armadura y Thruster Fuel (Shift).
+     * Monstruo: Health, Armor y Evolution %.
+   - Coloca el ícono de clase (`Icon_Class_Tank.png`, `Icon_Class_DPS.png` o `Icon_Class_Trapper.png`) y recorta el relleno de cada barra dinámicamente con `ClipsDescendants` o `UIGradient`.
+
+4. ESQUINA INFERIOR DERECHA (PEGADA LITERALMENTE A LA ESQUINA):
+   - Usa `01_Marcos_y_Visor/HUD_Ammo_Arc_Frame.png` anclado en `AnchorPoint = Vector2.new(1, 1)`, `Position = UDim2.fromScale(1, 1)` (cuarto de círculo en el rincón inferior derecho).
+   - **Vista Cazador:**
+     * En el centro del rincón: `Icon_Weapon_PlasmaRifle.png` + contador `45 / 180`.
+     * Segmentos del arco radial (hechos con `math.cos`/`math.sin` alineados al marco): se van apagando conforme se gastan las balas.
+     * Alrededor del arco sobre el borde inferior: habilidades transparentes circulares (`LMB`, `RMB`, `Q`, `E`, `R`, `SHIFT`).
+   - **Vista Monstruo (Xeno-Alfa):**
+     * En el centro del rincón: contador `3/3` (`TRAVERSAL`) y la silueta dinámica según la fase actual:
+       - Stage 1 → `Icon_Xeno_Traversal_Stage1.png`
+       - Stage 2 → `Icon_Xeno_Traversal_Stage2.png`
+       - Stage 3 → `Icon_Xeno_Traversal_Stage3.png`
+     * Alrededor del arco sobre el borde inferior: habilidades del monstruo (`Icon_Xeno_Claw.png`, etc.).
+
+5. VERIFICACIÓN EN VIVO (MCP):
+   - Ejecuta `start_stop_play` y entrega 2 capturas (1 en 3ra persona como Cazador y 1 como Monstruo Xeno-Alfa) verificando que ningún elemento estorbe el centro, que las líneas de visor parpadeen suave y que el arco de esquina se vea alineado.
