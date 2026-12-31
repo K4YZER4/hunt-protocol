@@ -1,0 +1,55 @@
+PROMPT MAESTRO — HUNT PROTOCOL (ROBLOX STUDIO / ANTIGRAVITY)
+=================================================================
+
+WORKFLOW DE MODELOS Y VERIFICACIÓN (OBLIGATORIO):
+- Usa **Helium** en medio para escribir el código Luau, construir la nave 3D, integrar los assets y tomar las capturas en vivo usando **Roblox MCP (`start_stop_play`)**.
+- Usa **Neon** en medio para revisar visualmente CADA captura que tome Helium, comparar contra las imágenes de referencia de este ZIP y dar feedback puntual.
+- **ITERA** hasta que cada pantalla se vea igual de limpia, futurista, legible y fiel a las referencias.
+- Al finalizar, entrégame **capturas reales de CADA pantalla**, incluyendo una **dentro de la nave de despliegue** (`Dropship Valkyrie`) con los cazadores de pie alrededor de la compuerta del piso.
+
+---
+
+ESTÉTICA GLOBAL (PALETA Y REGLAS):
+- Negro obsidiana: `#080A0D` (muy translúcido, `BackgroundTransparency` alto — SIN cajas negras sólidas que tapen la arena).
+- Gris acero: `#2B323C`
+- Rojo sangre: `#D90429`
+- Roles de Cazadores (2 categorías):
+  * `DAÑO / ASSAULT` (`#D90429`)
+  * `UTILIDAD / TACTICAL` (`#00D4FF` / Tanque `#FF9F1C`)
+- Todos los PNGs de `02_Componentes_HUD_PNG/` están pensados para subir sin fondo negro (transparentes) y teñirse dinámicamente con `ImageColor3`.
+
+---
+
+1. FLUJO COMPLETO DE PRE-PARTIDA (`01_Referencias_Flujo_PrePartida/`):
+   Implementa una máquina de estados en el servidor (`RemoteEvent`) con transiciones suaves (`TweenService`):
+   a) **`MAP_REVEAL` (5–7s)** — Ref: `01_MAPA_SELECCIONADO_Sector4.png`
+      - Vista 3D panorámica de **Base Industrial — Sector 4** a la izquierda + croquis táctico del mapa (900×900 studs) a la derecha, con barra de progreso superior.
+   b) **`MONSTER_SELECT` (30s)** — Refs: `02_MONSTRUO_SELECCIONANDO_Espera_Cazadores.png` y `03_SELECT_YOUR_MONSTER_XenoAlfa.png`
+      - Monstruo: Pantalla estilo Overwatch con Xeno-Alfa en el centro, preview de Stages 1–3 y botón CONFIRMAR.
+      - Cazadores: Pantalla de espera con radar rojo pulsante, silueta de Xeno-Alfa y temporizador `00:30` arriba.
+   c) **`HUNTER_SELECT` (30s)** — Refs: `04_CAZADORES_SELECCIONANDO_Espera_Monstruo.png` y `05_SELECT_YOUR_HUNTER_Dano_Utilidad.png`
+      - Cazadores: Pantalla estilo Overwatch dividida en **2 roles (`DAÑO / ASSAULT` y `UTILIDAD / TACTICAL`)** con `ViewportFrame`/escena 3D reproduciendo animación `Intro` y luego `Idle`.
+      - Monstruo: Pantalla de espera con los 3 cascos iluminándose al confirmar y línea de latido abajo.
+   d) **`DEPLOYING` (13s Cazadores / 5s intro + 10s ventaja Monstruo)** — Refs: `06_INICIANDO_JUEGO_Despliegue_Nave_13s.png` y `05_Ref_Nave_Dropship_Valkyrie_3D.png`
+      - **Construye la nave 3D `Dropship Valkyrie`** sobre el mapa con 4 paredes blindadas, barras de agarre, luces rojas parpadeantes y **2 puertas abatibles/corredizas en el piso (`LeftHatch`, `RightHatch`)**.
+      - Los cazadores aparecen **de pie** alrededor del hueco durante los **13 segundos** de cuenta regresiva (`INICIANDO JUEGO // DESPLIEGUE`). Al llegar a `00:00`, las compuertas del piso se abren con `TweenService` (`CanCollide = false`) y los cazadores caen al mapa.
+      - El Monstruo ve su animación de entrada de `5s` y sale al mapa **10 segundos antes**.
+
+2. HUD EN PARTIDA (`00_Referencias_HUD/` + `02_Componentes_HUD_PNG/`):
+   - **Líneas de visor (`HUD_Visor_Lines.png`):** A pantalla completa con parpadeo/respiración suave (`TweenService` en `ImageTransparency` entre `0.18` y `0.48`).
+   - **Minimapa rectangular (arriba izquierda):** Captura cenital del mapa de 900×900 studs con `ClipsDescendants = true` y mapeo en vivo `UDim2.fromScale((pos.X + 450) / 900, (pos.Z + 450) / 900)`.
+   - **Banner superior (`HUD_TopBanner_Stage_Frame.png`):** Reloj en el trapecio superior + barra de `FASE X - XENO-ALFA` / `EVOLUCIONAR A FASE X` centrada debajo con texto limpio y legible (`TextStrokeTransparency = 0.3`).
+   - **Tarjetas de cascos (arriba derecha):** `Portrait_Tank.png`, `Portrait_DPS.png`, `Portrait_Trapper.png` con borde fino `UIStroke` y barra de vida delgada.
+   - **Barras inferiores izquierdas (100% Luau nativo, Opción A):** 20 segmentos inclinados (`Frame` con `Rotation = 15°`) para `VIDA`, `ARMADURA`, `PROPULSOR` (Cazador) o `EVOLUCIÓN` (Monstruo). Ref: `04_Ref_Barras_OpcionA_Segmentadas.png`.
+   - **Arco radial inferior derecho (`HUD_Ammo_Arc_Frame.png`):** Pegado literalmente a la esquina (`AnchorPoint = (1,1)`, `Position = (1,1)`).
+     * Cazador: `Icon_Weapon_PlasmaRifle.png` + `45 / 180` y habilidades circulares.
+     * Monstruo: `3 / 3` (`DESPLAZAMIENTO`) + silueta dinámica por fase (`Icon_Xeno_Traversal_Stage1/2/3.png`).
+
+3. MENÚ TÁCTICO `TAB` (`03_Ref_Menu_TAB_Tactical_Intel.png`):
+   - Overlay grande con **opacidad translúcida** para ver la arena por detrás.
+   - **Izquierda:** Tu clase, habilidades, cooldowns y stats del arma.
+   - **Derecha:** El **Xeno-Alfa**, su Stage actual, barras y habilidades conocidas.
+   - Se abre/cierra con la tecla `TAB`.
+
+4. ENTREGA FINAL:
+   - Toma capturas reales en Roblox MCP de: (1) `MAPA SELECCIONADO`, (2) `MONSTRUO SELECCIONANDO`, (3) `SELECT YOUR MONSTER`, (4) `CAZADORES SELECCIONANDO`, (5) `SELECT YOUR HUNTER`, (6) **Interior de la Nave 3D `Dropship Valkyrie` con compuerta del piso**, (7) HUD Cazador en vivo, (8) HUD Monstruo en vivo y (9) Menú `TAB` abierto.

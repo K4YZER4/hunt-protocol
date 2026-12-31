@@ -1,0 +1,46 @@
+PROMPT DE PULIDO VISUAL — PANTALLAS DE SELECCIÓN (HUNT PROTOCOL / ROBLOX STUDIO)
+===================================================================================
+
+WORKFLOW OBLIGATORIO:
+- Usa **Helium** en medio para escribir/actualizar el código Luau, colocar la cámara en el mapa real, integrar los PNGs y tomar capturas en vivo con **Roblox MCP (`start_stop_play`)**.
+- Usa **Neon** en medio para auditar CADA captura comparándola lado a lado contra las referencias (`03_SELECT_YOUR_MONSTER_XenoAlfa.png`, `05_SELECT_YOUR_HUNTER_Dano_Utilidad.png` y `Ref_Panel_Izquierdo_Detalle.png`).
+- **ITERA** hasta que el resultado se vea limpio, fiel a la referencia y sin apariencia básica de Roblox.
+
+---
+
+1. ESCENARIO Y PISO REAL DEL MAPA (ELIMINAR EL PISO FEÍSIMO / FONDO NEGRO):
+   - ELIMINA la plataforma/piso plano oscuro que se estaba usando en la selección.
+   - Coloca la cámara de selección (`CurrentCamera.CameraType = Enum.CameraType.Scriptable`) y el punto de pose del personaje **directamente sobre el piso real de `Base Industrial — Sector 4`** (por ejemplo en una pasarela metálica, hangar o zona industrial bien ambientada del mapa real, con estructuras y luces de fondo).
+   - Añade iluminación dedicada al personaje en selección:
+     * 1 luz frontal-lateral fría (`#DCE6F2`) para definir bien la armadura o el cuerpo del Xeno-Alfa.
+     * 1 *rim light* trasera rojo sangre (`#D90429`) para despegar su silueta del fondo.
+   - Reproduce la animación real `Intro` → `Idle` del personaje (NO pose tiesa por defecto).
+
+2. RETRATOS 3D EN EL ROSTER (CARA + PARTE SUPERIOR DEL TORSO, NO SOLO ÍCONOS):
+   - En las tarjetas cuadradas del roster (`SELECT YOUR HUNTER` y `SELECT YOUR MONSTER`, escalables a 32+ personajes con `ScrollingFrame` + `UIGridLayout`, `CellSize = 60x60px`):
+     * NO pongas solo un ícono plano.
+     * Usa un **`ViewportFrame`** por tarjeta (o una captura 3D del modelo real) clonando el modelo 3D del personaje y apuntando su cámara (`Camera.CFrame`) directamente a la **cara y parte superior del torso (`Head` + `UpperTorso`)** con una luz frontal suave, para que cada cuadrito muestre el busto 3D real del cazador o monstruo.
+     * Coloca encima el marco PNG transparente **`UI_Roster_Card_Frame.png`** (`ZIndex` mayor que el `ViewportFrame`) para darle el acabado biselado táctico.
+
+3. COMPONENTES PNG EXACTOS DE UI (USAR ESTAS IMÁGENES EN LUGAR DE FRAMES GENÉRICOS):
+   - **Panel izquierdo de información (`UI_Panel_Info_Frame.png`):**
+     * Reemplaza el cuadro genérico de la izquierda por este marco PNG biselado oscuro con rombo rojo arriba (idéntico a `Ref_Panel_Izquierdo_Detalle.png`).
+     * Coloca dentro, con `UIPadding` limpio y `UIListLayout`:
+       - Emblema en el rombo superior (`Icon_XenoAlfa_White.png` para Xeno-Alfa, o `Icon_Class_DPS.png` / `Icon_Class_Tank.png` / `Icon_Class_Trapper.png` para Cazadores).
+       - Nombre del personaje, subtítulo de clase/rol y dificultad.
+       - Barras de stats delgadas (`VIDA`, `ARMADURA`, `MOVILIDAD` / `TRAVERSAL`).
+       - Lista de habilidades con cuadrito de tecla (`[Q]`, `[E]`, `[F]`, `[RMB]`), **nombre en blanco negrita** y **descripción corta en gris claro (`#94A3B8`)**.
+   - **Botón `CONFIRMAR` (`UI_Btn_Confirm_Frame.png`):**
+     * Reemplaza el bloque rojo plano actual por este botón PNG biselado con degradado obsidiana-carmesí y chevrons `>>` `<<`.
+     * Coloca el texto `CONFIRMAR` encima con fuente limpia (`GothamBold` / `TitilliumWeb`, `TextScaled = false`, `TextSize` proporcionado sin estirar) y un leve brillo/escala en hover.
+   - **Emblema blanco de Xeno-Alfa (`Icon_XenoAlfa_White.png`):**
+     * Recórtale el fondo negro a transparente y úsalo teñido con `ImageColor3` (blanco `#FFFFFF` o rojo `#D90429`) en el rombo del panel izquierdo de Xeno-Alfa y en la pantalla de espera `MONSTRUO SELECCIONANDO`.
+
+4. ENCABEZADO Y DISTRIBUCIÓN LIMPIA:
+   - Centra `ELIGE TU CAZADOR` / `ELIGE TU MONSTRUO` en la parte superior central (última palabra en `#D90429`), con el temporizador `00:30` justo debajo (SIN caja roja gigante en la esquina derecha).
+   - En `SELECT YOUR HUNTER`, divide el roster inferior en `DAÑO / ASSAULT` (línea superior `#D90429`) y `UTILIDAD / TACTICAL` (línea superior `#00D4FF`), sin cajas redondeadas gruesas alrededor.
+
+5. VERIFICACIÓN FINAL:
+   - Ejecuta `start_stop_play` con Roblox MCP y entrega capturas nuevas de:
+     * `SELECT YOUR MONSTER` (sobre el piso real del mapa, con `UI_Panel_Info_Frame`, `UI_Btn_Confirm_Frame`, `Icon_XenoAlfa_White` y bustos 3D en las tarjetas).
+     * `SELECT YOUR HUNTER` (sobre el piso real del mapa, con los mismos marcos PNG y bustos 3D en las tarjetas de `DAÑO` y `UTILIDAD`).
